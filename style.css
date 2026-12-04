@@ -3,7 +3,26 @@
 
 
 
+html {
+  margin: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
 body {
+  margin: 0;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+body {
+  margin: 0;
   height: 100vh;
   display: flex;
   align-items: center;
@@ -23,8 +42,15 @@ body {
   
   transform: rotateZ(-5deg);
   box-shadow: 1px 15px 20px 0px rgba(0,0,0,0.5);
+  cursor: grab;
   
   position: absolute;
+  touch-action: none;
+  will-change: transform;
+}
+
+.paper:active {
+  cursor: grabbing;
 }
 
 .paper.heart {
@@ -36,16 +62,57 @@ body {
 }
 
 .paper.image {
-  padding: 10px;
+  padding: 14px 14px 18px;
+  width: clamp(280px, 32vw, 400px);
+  box-sizing: border-box;
+  text-align: center;
 }
 .paper.image p {
   font-size: 30px;
+  margin: 4px 0 8px;
+  line-height: 1.2;
 }
 
 img {
-  max-height: 200px;
+  display: block;
   width: 100%;
+  height: auto;
+  max-height: min(460px, 58vh);
+  object-fit: contain;
+  border-radius: 4px;
   user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+.image-placeholder {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  height: 300px;
+  border: 2px dashed rgba(0, 0, 100, 0.35);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.35);
+  box-sizing: border-box;
+  padding: 16px;
+  pointer-events: none;
+}
+
+.image-placeholder span {
+  font-family: 'Zeyada', cursive, sans-serif;
+  font-size: 26px;
+  color: rgba(0, 0, 100, 0.7);
+}
+
+.paper.image.missing-image img {
+  display: none;
+}
+
+.paper.image.missing-image .image-placeholder {
+  display: flex;
 }
 
 .paper.heart::after {
@@ -69,5 +136,46 @@ p {
   opacity: 0.75;
   user-select: none;
   
-  // filter: drop-shadow(2px 1.5px 1px rgba(0,0,105,0.9));
+  /* filter: drop-shadow(2px 1.5px 1px rgba(0,0,105,0.9)); */
+}
+
+.music-btn {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  color: rgb(0, 0, 100);
+  font-size: 28px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 100, 0.25);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.music-btn:hover {
+  background: rgba(255, 255, 255, 1);
+  transform: scale(1.05);
+}
+
+.music-btn:active {
+  transform: scale(0.95);
+}
+
+.music-btn.muted::before {
+  content: "🔇";
+  font-size: 24px;
+}
+
+.music-btn:not(.muted)::before {
+  content: "♪";
+  font-size: 28px;
 }
